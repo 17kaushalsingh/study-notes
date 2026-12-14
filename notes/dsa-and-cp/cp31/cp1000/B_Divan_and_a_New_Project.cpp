@@ -28,17 +28,33 @@ const int inf = 1e18;
 
 void solve() {
     int n; cin >> n;
-    vector<int> a(n);
-    for (int &x : a) {
-        cin >> x;
+    vector<pair<int, int>> a;
+    for (int i=1; i<=n; i++) {
+        int visit; cin >> visit;
+        a.push_back({visit, i});
     }
-    reverse(all(a));
+
+    sort(a.rbegin(), a.rend());
 
     int cost = 0;
-    int place = 1;
-    
-    
+    int dst = 1;
+    vector<int> placemenets(n+1, 0);
+    for (pair<int, int> p : a) {
+        cost += 2 * p.first * abs(dst);
+        placemenets[p.second] = dst;
 
+        if (dst > 0) {
+            dst = -dst;
+        } else {
+            dst = -dst+1;
+        }
+    }
+
+    cout << cost << endl;
+    for (int &place : placemenets) {
+        cout << place << " ";
+    }
+    cout << endl;
 }
 
 #undef int
